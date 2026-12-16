@@ -70,3 +70,7 @@ src/main/java/vcrelay/rusher/
 
 Opus is [Concentus](https://github.com/jaredmdobson/concentus) (pure Java, BSD), merged into the plugin jar. Audio
 goes through `javax.sound`, independent of the game's OpenAL.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
