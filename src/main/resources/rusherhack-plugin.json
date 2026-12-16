@@ -1,0 +1,13 @@
+{
+  "Plugin-Class": "vcrelay.rusher.VoiceChatPlugin",
+  "Name": "${project.plugin_name} (${project.minecraft_version})",
+  "Version": "${project.plugin_version}",
+  "Description": "2b2tVC: proximity voice chat on 2b2t through the vcrelay voice relay",
+  "URL": "https://github.com/2b2t-Utils/2b2t-voice-chat",
+  "Authors": [
+    "2b2t-Utils"
+  ],
+  "Minecraft-Versions": [
+    "${project.minecraft_version}"
+  ]
+}
