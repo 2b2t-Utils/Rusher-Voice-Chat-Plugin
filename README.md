@@ -9,8 +9,8 @@ Grab the jar for your Minecraft version from the [Releases](../../releases) page
 
 | Minecraft | Jar |
 |---|---|
-| 1.21.11 | `2b2tVC-1.0.0+mc1.21.11.jar` |
-| 1.21.4 | `2b2tVC-1.0.0+mc1.21.4.jar` |
+| 1.21.11 | `2b2tVC-1.1.0+mc1.21.11.jar` |
+| 1.21.4 | `2b2tVC-1.1.0+mc1.21.4.jar` |
 
 Put it in `.minecraft/rusherhack/plugins/` and launch with `-Drusherhack.enablePlugins=true`. See RusherHack's
 [plugin install guide](https://github.com/RusherDevelopment/rusherhack-plugins?tab=readme-ov-file#installation). Don't
@@ -21,6 +21,12 @@ run it next to the VC Mod or the vcrelay shim — two clients logging into the r
 Turn on the **VoiceChat** module (the **Voice** category). Once you're on 2b2t (the main server, not the queue) it
 connects to the hosted relay and you hear players near you. The relay is hardcoded; point your own build at a
 self-hosted API with the link above.
+
+Voice is end-to-end encrypted: the relay forwards audio it can't decode. This uses your account's Minecraft chat key, so
+if chat is turned off for your account (Microsoft account settings), nobody can hear you. The chat key only signs your
+voice identity, inside your game: all that's sent is its public half, the same one Minecraft already gives every server
+you join. Everyone needs a 2b2tVC client from after end-to-end voice (this plugin 1.1.0, VC Mod 0.2.0, Voice Chat Bridge
+0.2.0 or the Meteor addon 0.2.0); older ones can't connect to the relay any more.
 
 | Setting | Default | |
 |---|---|---|
@@ -64,8 +70,9 @@ src/main/java/vcrelay/rusher/
   VoiceChatModule.java   settings, keys, on/off; drives the session lifecycle
   VoiceHud.java          the voice panel, drawn with RusherHack's renderer
   VoiceCommand.java      .vc
-  voice/                 the voice stack: relay link, UDP voice, mic/Opus/mixer, codec (relay URL hardcoded in
-                         VoiceClient.java). One Minecraft-facing class, McBridge.java, serves both 1.21.4 and 1.21.11.
+  voice/                 the voice stack: relay link and end-to-end layer, UDP voice, mic/Opus/mixer, codec (relay
+                         URL hardcoded in VoiceClient.java). One Minecraft-facing class, McBridge.java, serves both
+                         1.21.4 and 1.21.11.
 ```
 
 Opus is [Concentus](https://github.com/jaredmdobson/concentus) (pure Java, BSD), merged into the plugin jar. Audio
