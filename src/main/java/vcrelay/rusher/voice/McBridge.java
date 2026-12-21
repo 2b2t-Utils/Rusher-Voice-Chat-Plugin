@@ -1,6 +1,7 @@
 package vcrelay.rusher.voice;
 
 import com.mojang.authlib.minecraft.MinecraftSessionService;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
@@ -218,6 +219,18 @@ final class McBridge implements GameBridge {
                     return true;
                 } catch (Exception e) {
                     return false;
+                }
+            }
+
+            @Override
+            public String missingKeyHint() {
+                try {
+                    return FabricLoader.getInstance().isModLoaded("nochatreports")
+                            ? "No Chat Reports is installed and keeps the game from having a chat key: remove it, or allow "
+                            + "chat signing for 2b2t in its settings, then rejoin"
+                            : null;
+                } catch (LinkageError e) {
+                    return null; // not running on Fabric
                 }
             }
         };

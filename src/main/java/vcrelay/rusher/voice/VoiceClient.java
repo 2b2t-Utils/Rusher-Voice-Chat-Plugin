@@ -29,6 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 
 public final class VoiceClient {
     public enum Status { OFF, CONNECTING, JOINING_VOICE, CONNECTED, OFFLINE }
@@ -294,6 +295,16 @@ public final class VoiceClient {
         }
         PlayerState state = states.get(id);
         return state != null ? state.name() : id.toString().substring(0, 8);
+    }
+
+    // .vc debug: the whole readout through `out`, which also gets the clock check a moment later, from another thread
+    public void debug(BiConsumer<String, Boolean> out) {
+        RelayLink l = link;
+        if (l == null) {
+            out.accept("not connected to a voice relay right now (voice only runs on 2b2t)", true);
+            return;
+        }
+        l.debug(this::nameOf, out);
     }
 
     public UUID findPlayer(String name) {

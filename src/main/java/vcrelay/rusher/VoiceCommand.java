@@ -1,5 +1,7 @@
 package vcrelay.rusher;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import org.rusherhack.client.api.feature.command.Command;
 import org.rusherhack.core.command.annotations.CommandExecutor;
 import vcrelay.rusher.voice.VoiceClient;
@@ -29,6 +31,31 @@ public class VoiceCommand extends Command {
         VoiceClient voice = voice();
         return "relay " + voice.relayHost() + ": " + voice.status().name().toLowerCase(Locale.ROOT).replace('_', ' ')
                 + " (voice " + voice.voiceServer() + "), " + voice.talking().size() + " talking";
+    }
+
+    // why you can or can't be heard and why each player can or can't be heard; the clock check follows in chat
+    @CommandExecutor(subCommand = "debug")
+    private String debug() {
+        StringBuilder now = new StringBuilder();
+        boolean[] answered = {false};
+        voice().debug((text, problem) -> {
+            synchronized (now) {
+                if (!answered[0]) {
+                    now.append(now.isEmpty() ? "" : "\n").append(text);
+                    return;
+                }
+            }
+            Minecraft mc = Minecraft.getInstance();
+            mc.execute(() -> {
+                if (mc.player != null) {
+                    mc.player.displayClientMessage(Component.literal("[VC] " + text), false);
+                }
+            });
+        });
+        synchronized (now) {
+            answered[0] = true;
+            return now.toString();
+        }
     }
 
     @CommandExecutor(subCommand = "reconnect")

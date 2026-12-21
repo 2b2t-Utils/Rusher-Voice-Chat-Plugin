@@ -9,8 +9,8 @@ Grab the jar for your Minecraft version from the [Releases](../../releases) page
 
 | Minecraft | Jar |
 |---|---|
-| 1.21.11 | `2b2tVC-1.1.0+mc1.21.11.jar` |
-| 1.21.4 | `2b2tVC-1.1.0+mc1.21.4.jar` |
+| 1.21.11 | `2b2tVC-1.1.1+mc1.21.11.jar` |
+| 1.21.4 | `2b2tVC-1.1.1+mc1.21.4.jar` |
 
 Put it in `.minecraft/rusherhack/plugins/` and launch with `-Drusherhack.enablePlugins=true`. See RusherHack's
 [plugin install guide](https://github.com/RusherDevelopment/rusherhack-plugins?tab=readme-ov-file#installation). Don't
@@ -25,8 +25,10 @@ self-hosted API with the link above.
 Voice is end-to-end encrypted: the relay forwards audio it can't decode. This uses your account's Minecraft chat key, so
 if chat is turned off for your account (Microsoft account settings), nobody can hear you. The chat key only signs your
 voice identity, inside your game: all that's sent is its public half, the same one Minecraft already gives every server
-you join. Everyone needs a 2b2tVC client from after end-to-end voice (this plugin 1.1.0, VC Mod 0.2.0, Voice Chat Bridge
-0.2.0 or the Meteor addon 0.2.0); older ones can't connect to the relay any more.
+you join. If No Chat Reports is installed, the plugin says so in chat: remove it, or allow chat signing for 2b2t in its
+settings. `.vc debug` shows why voice works or doesn't, for you and for each player near you. Everyone needs a 2b2tVC
+client from after end-to-end voice (this plugin 1.1.0, VC Mod 0.2.0, Voice Chat Bridge 0.2.0 or the Meteor addon 0.2.0);
+older ones can't connect to the relay any more.
 
 | Setting | Default | |
 |---|---|---|
@@ -47,7 +49,7 @@ while you talk.
 
 Commands: `.vc` (status), `.vc mute|unmute <player>`, `.vc volume <player> <0-200>` (saved in
 `config/2b2tvc-voice.json`), `.vc mics`, `.vc mic <n>|default`, `.vc speakers`, `.vc speaker <n>|default`,
-`.vc reconnect`.
+`.vc reconnect`, `.vc debug`.
 
 ## Build
 
